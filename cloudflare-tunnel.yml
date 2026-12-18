@@ -1,0 +1,10 @@
+# Cloudflare Tunnel config for Danzona POS (Flask on port 5000)
+# Tunnel credential JSON goes in: %USERPROFILE%\.cloudflared\<tunnel-id>.json
+
+tunnel: danzona-pos
+credentials-file: %USERPROFILE%\.cloudflared\danzona-pos.json
+
+ingress:
+  - hostname: pos.danzona.example.com
+    service: http://localhost:5000
+  - service: http_status:404
